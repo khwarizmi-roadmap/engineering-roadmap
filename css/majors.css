@@ -1,0 +1,299 @@
+/* ===== الإعدادات العامة ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--color-dark);
+  color: var(--color-text);
+}
+
+/* ===== الصفحة والعنوان ===== */
+.majors-page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.majors-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.majors-header h1 {
+  font-size: 2.5rem;
+  margin: 0 0 15px;
+}
+
+.majors-header p {
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* ===== شبكة البطاقات (6 أعمدة صغيرة) ===== */
+.majors-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+
+/* ===== البطاقة (تاخذ عمودين من الستة) ===== */
+.major-card {
+  grid-column: span 2;
+  display: block;
+  text-decoration: none;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 30px 24px;
+  text-align: center;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+/* البطاقة الرابعة تبدأ من العمود 2 حتى يصير الصف الثاني بالنص */
+.major-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.major-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 25px rgba(102, 102, 255, 0.35);
+}
+
+.major-icon {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.major-card h2 {
+  font-size: 1.2rem;
+  margin: 0 0 15px;
+}
+
+.major-status {
+  color: var(--color-periwinkle);
+  font-weight: bold;
+  margin: 0;
+}
+
+/* حركة الضغط (يضيفها JavaScript) */
+.major-card-clicked {
+  transform: scale(0.96);
+}
+
+/* ===== شاشة متوسطة (تابلت) ===== */
+@media (max-width: 900px) {
+  .majors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .major-card,
+  .major-card:nth-child(4) {
+    grid-column: auto;
+  }
+}
+
+/* ===== شاشة صغيرة (موبايل) ===== */
+@media (max-width: 600px) {
+  .majors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .majors-header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ===== Interactive Engineering Theme ===== */
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at top,
+        #17172f,
+        #0c0c16 65%
+    );
+}
+
+#network,
+#spotlight {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#network {
+    z-index: 0;
+    opacity: 0.5;
+}
+
+#spotlight {
+    z-index: 1;
+}
+
+.majors-page {
+    position: relative;
+    z-index: 2;
+}
+
+.majors-header h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #B0BAFF,
+        #6666FF
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -1px;
+}
+
+.majors-header {
+    margin-bottom: 60px;
+}
+
+.major-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(102, 102, 255, 0.12),
+        rgba(23, 23, 37, 0.9)
+    );
+    backdrop-filter: blur(12px);
+    padding: 40px 24px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.major-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #B0BAFF,
+        transparent
+    );
+}
+
+.major-card:hover {
+    border-color: #B0BAFF;
+    box-shadow: 0 0 35px rgba(102, 102, 255, 0.3);
+}
+
+.major-icon {
+    filter: drop-shadow(
+        0 0 15px rgba(102, 102, 255, 0.5)
+    );
+    transition: transform 0.3s;
+}
+
+.major-card:hover .major-icon {
+    transform: scale(1.15);
+}
+
+.major-card h2 {
+    color: #C9E8FF;
+    line-height: 1.5;
+}
+
+.major-status {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgba(102, 102, 255, 0.12);
+    border: 1px solid rgba(102, 102, 255, 0.3);
+    transition: 0.3s;
+}
+
+.major-card:hover .major-status {
+    background: #6666FF;
+    color: white;
+}
+
+.major-card:active,
+.major-card.major-card-clicked {
+    transform: scale(0.96) !important;
+}
+
+/* Entrance Animation */
+
+.card-entrance {
+    animation: cardEntrance 0.8s both;
+}
+
+@keyframes cardEntrance {
+
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+/* Scroll Progress */
+
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        #6666FF,
+        #B0BAFF,
+        #B9F0D7
+    );
+    box-shadow: 0 0 15px #6666FF;
+    z-index: 1000;
+}
+
+/* Back To Home */
+
+.back-home {
+    display: inline-block;
+    margin-bottom: 35px;
+    padding: 10px 18px;
+    border: 1px solid rgba(176, 186, 255, 0.3);
+    border-radius: 12px;
+    color: #B0BAFF;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    background: #6666FF;
+    color: white;
+    box-shadow: 0 0 20px rgba(102, 102, 255, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-entrance {
+        animation: none;
+    }
+
+    #network,
+    #spotlight {
+        display: none;
+    }
+}

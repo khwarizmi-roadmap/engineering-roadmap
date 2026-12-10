@@ -1,0 +1,14 @@
+:root {
+  --color-primary: #6666FF;
+  --color-periwinkle: #B0BAFF;
+  --color-columbia: #C9E8FF;
+  --color-dark: #0C0C16;
+  --color-celadon: #B9F0D7;
+  --color-text: #F7F7FF;
+  --color-muted: #B8B8C8;
+  --color-surface: #171725;
+  --color-border: rgba(201, 232, 255, 0.18);
+  --radius-card: 18px;
+  --radius-button: 12px;
+  --content-width: 1100px;
+}
