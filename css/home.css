@@ -1927,3 +1927,23 @@ footer small {
     grid-template-columns: minmax(0, 450px);
     justify-content: center;
 }
+@media (max-width: 700px) {
+
+    #profile-open {
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    #home-profile-dialog {
+        width: 90vw;
+        max-height: 85vh;
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+}
