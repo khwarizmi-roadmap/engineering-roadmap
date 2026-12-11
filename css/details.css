@@ -1,0 +1,331 @@
+
+/* Skill Details and Learning Resources */
+
+.skill-card[data-skill-id] {
+    cursor: pointer;
+}
+
+.skill-card[data-skill-id]:focus-visible {
+    outline: 2px solid #B0BAFF;
+    outline-offset: 4px;
+}
+
+/* Modal */
+
+#skill-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+
+    width: min(850px, 92vw);
+    max-height: 88vh;
+
+    box-sizing: border-box;
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    color: #F7F7FF;
+
+    background: radial-gradient(
+        circle at top right,
+        #25254b,
+        #10101d 55%
+    );
+
+    border: 1px solid #505080;
+    border-radius: 22px;
+    box-shadow: 0 20px 80px #0009;
+
+    font-family: Arial, sans-serif;
+}
+
+/* Background Blur */
+
+#skill-modal::backdrop {
+    background: #05050dcc;
+    backdrop-filter: blur(8px);
+}
+
+body:has(#skill-modal[open]) {
+    overflow: hidden;
+}
+
+#skill-modal[open] {
+    animation: detail-in 0.25s ease;
+}
+
+@keyframes detail-in {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal Layout */
+
+#skill-modal .detail-shell {
+    position: relative;
+    padding: 36px;
+}
+
+/* Close Button */
+
+#skill-modal .detail-close {
+    position: absolute;
+    right: 16px;
+    top: 14px;
+
+    border: 1px solid #505080;
+    border-radius: 50%;
+
+    width: 36px;
+    height: 36px;
+
+    background: #252542;
+    color: white;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Department Name */
+
+#skill-modal .detail-dept {
+    color: #B0BAFF;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding-right: 35px;
+}
+
+/* Skill Title */
+
+#skill-modal h2 {
+    color: #B0BAFF;
+    font-size: clamp(25px, 4vw, 40px);
+    margin: 14px 0;
+}
+
+/* Level and Estimated Time */
+
+#skill-modal .detail-meta {
+    color: #B9F0D7;
+    font-size: 13px;
+    margin: 12px 0 24px;
+}
+
+/* Navigation Tabs */
+
+#skill-modal .detail-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+#skill-modal button {
+    font-family: inherit;
+}
+
+#skill-modal .detail-tabs button {
+    flex: 1;
+
+    padding: 12px 8px;
+
+    border: 1px solid #505080;
+    border-radius: 10px;
+
+    color: #B0BAFF;
+    background: #171725;
+
+    cursor: pointer;
+}
+
+#skill-modal .detail-tabs button[aria-pressed=true] {
+    background: #6666FF;
+    color: white;
+}
+
+/* Learning Content */
+
+#skill-modal .detail-panel {
+    padding: 22px;
+
+    background: #171725;
+    border: 1px solid #363650;
+    border-radius: 14px;
+
+    line-height: 1.7;
+}
+
+#skill-modal .detail-panel h3 {
+    color: #F7F7FF;
+    margin: 18px 0 8px;
+    font-size: 17px;
+}
+
+#skill-modal .detail-panel h3:first-child {
+    margin-top: 0;
+}
+
+#skill-modal .detail-panel p,
+#skill-modal li {
+    color: #C5C5D5;
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+#skill-modal ul {
+    padding-left: 22px;
+}
+
+/* Learning Resources */
+
+#skill-modal .detail-resource {
+    display: block;
+
+    color: #B0BAFF;
+    background: #222238;
+
+    border: 1px solid #363650;
+    border-radius: 9px;
+
+    padding: 12px;
+    margin: 9px 0;
+
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+#skill-modal .detail-resource:hover {
+    border-color: #8585FF;
+    text-decoration: underline;
+}
+
+/* Exercises and Review Questions */
+
+#skill-modal .detail-answer {
+    background: #222238;
+    border-radius: 9px;
+
+    padding: 12px;
+    margin: 10px 0;
+}
+
+#skill-modal summary {
+    cursor: pointer;
+    color: #C9E8FF;
+}
+
+/* Completion Button */
+
+#skill-modal .detail-complete {
+    width: 100%;
+
+    margin-top: 20px;
+    padding: 14px;
+
+    border: 0;
+    border-radius: 12px;
+
+    background: #6666FF;
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#skill-modal .detail-complete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Accessibility */
+
+#skill-modal :focus-visible {
+    outline: 2px solid #C9E8FF;
+    outline-offset: 3px;
+}
+
+#skill-modal .detail-note {
+    font-size: 12px !important;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    #skill-modal .detail-shell {
+        padding: 24px 15px;
+    }
+
+    #skill-modal .detail-panel {
+        padding: 15px;
+    }
+
+    #skill-modal .detail-tabs button {
+        flex-basis: 40%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #skill-modal[open] {
+        animation: none;
+    }
+}
+/* Video Courses */
+
+#skill-modal .detail-videos {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#skill-modal .detail-videos .detail-resource {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #252542,
+        #171725
+    );
+
+    border: 1px solid #505080;
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+#skill-modal .detail-videos .detail-resource::before {
+    content: "▶";
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 42px;
+    height: 32px;
+
+    background: #e53935;
+    color: white;
+
+    border-radius: 8px;
+}
+
+#skill-modal .detail-videos .detail-resource:hover {
+    transform: translateY(-3px);
+    border-color: #B0BAFF;
+    box-shadow: 0 0 20px #6666ff30;
+}
