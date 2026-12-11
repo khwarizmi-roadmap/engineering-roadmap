@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,6 +118,13 @@
             <a href="#about">About</a>
             <a href="#process">How It Works</a>
             <a href="majors.html">Explore</a>
+            <a href="#contact">Connect</a>
+
+            <button type="button"
+                    id="profile-open"
+                    class="home-profile-button">
+                Student Profile
+            </button>
 
         </nav>
 
@@ -354,7 +362,9 @@
 
                     <h3>Learn</h3>
 
-                    <p>Develop essential technical skills.</p>
+                    <p>
+                        Develop essential technical skills.
+                    </p>
 
                 </div>
 
@@ -365,7 +375,9 @@
 
                     <h3>Achieve</h3>
 
-                    <p>Track your progress and milestones.</p>
+                    <p>
+                        Track your progress and milestones.
+                    </p>
 
                 </div>
 
@@ -480,10 +492,77 @@
 
         </section>
 
+
+        <!-- 10. Connect With Us Section -->
+
+        <section class="home-contact" id="contact">
+
+            <p class="eyebrow">
+                05 — STAY CONNECTED
+            </p>
+
+            <h2>
+                Connect <span>with us.</span>
+            </h2>
+
+            <p>
+               Have a question about your engineering roadmap?
+Get in touch with our team.
+            </p>
+
+            <div class="home-contact-grid">
+
+                <article>
+
+                    <span aria-hidden="true">✉</span>
+
+                    <h3>Email Us</h3>
+
+                    <p>
+                        Ask a question about the platform.
+                    </p>
+
+                    <button type="button"
+                            class="home-action"
+                            id="contact-email">
+
+                        Send an Email
+
+                    </button>
+
+                </article>
+
+
+                <article>
+
+                    <span aria-hidden="true">◇</span>
+
+                    <h3>Share Feedback</h3>
+
+                    <p>
+                        Suggest improvements to our roadmaps.
+                    </p>
+
+                    <button type="button"
+                            class="home-action"
+                            id="contact-feedback">
+
+                        Give Feedback
+
+                    </button>
+
+                </article>
+
+            </div>
+
+            <p id="contact-status" role="status"></p>
+
+        </section>
+
     </main>
 
 
-    <!-- 10. Footer -->
+    <!-- 11. Footer -->
 
     <footer class="main-footer">
 
@@ -517,6 +596,7 @@
                 <a href="#about">About the platform</a>
                 <a href="#process">How it works</a>
                 <a href="#faq">FAQ</a>
+                <a href="#contact">Connect With Us</a>
                 <a href="majors.html">Explore departments</a>
 
             </div>
@@ -553,11 +633,119 @@
     </footer>
 
 
-    <!-- 11. Back To Top Button -->
+    <!-- 12. Back To Top Button -->
 
     <button id="back-to-top" aria-label="Back to top">
         ↑
     </button>
+
+
+    <!-- 13. Student Profile Dialog -->
+
+    <dialog id="home-profile-dialog"
+            aria-labelledby="home-profile-title">
+
+        <button type="button"
+                id="profile-close"
+                aria-label="Close profile">
+            ×
+        </button>
+
+        <p class="eyebrow">
+            STUDENT PORTAL
+        </p>
+
+        <h2 id="home-profile-title">
+            Your <span>engineering journey.</span>
+        </h2>
+
+        <p id="profile-welcome">
+            Create an optional local profile.
+        </p>
+
+
+        <!-- Student Profile Form -->
+
+        <form id="home-profile-form">
+
+            <label for="profile-name">
+                Nickname
+            </label>
+
+            <input id="profile-name"
+                   type="text"
+                   maxlength="30"
+                   required
+                   placeholder="Your nickname"
+                   autocomplete="off">
+
+
+            <label for="profile-major">
+                Engineering department
+            </label>
+
+            <select id="profile-major" required>
+
+                <option value="ice">
+                    Information and Communications
+                </option>
+
+                <option value="mechatronics">
+                    Mechatronics
+                </option>
+
+                <option value="biomedical">
+                    Biomedical
+                </option>
+
+                <option value="biochemical">
+                    Biochemical
+                </option>
+
+                <option value="automated-manufacturing">
+                    Automated Manufacturing
+                </option>
+
+            </select>
+
+
+            <button class="home-action" type="submit">
+                Save Profile
+            </button>
+
+        </form>
+
+
+        <a class="home-action"
+           id="profile-roadmap"
+           href="majors.html"
+           hidden>
+
+            Open My Roadmap ↗
+
+        </a>
+
+
+        <button class="home-action"
+                id="profile-logout"
+                type="button"
+                hidden>
+
+            Remove Local Profile
+
+        </button>
+
+
+        <p id="profile-status" role="status"></p>
+
+        <small>
+            Stored on this browser only.
+            No account or password.
+            Learning progress is separate and shared
+            within this browser.
+        </small>
+
+    </dialog>
 
 </body>
 </html>
